@@ -1,0 +1,55 @@
+# Employee Sentiment Analysis
+
+## Project Overview
+This project analyzes employee email messages to label sentiment, calculate monthly sentiment scores, rank employees, identify flight-risk employees, and build a simple linear regression model for sentiment trends.
+
+## Dataset
+- Input file: `data/test.csv`
+- Rows: 2191
+- Columns: Subject, body, date, from
+
+## Methodology
+1. Loaded and cleaned the raw email dataset.
+2. Combined subject and body into a single text field.
+3. Labeled sentiment using TextBlob polarity:
+   - Positive: polarity > 0.10
+   - Negative: polarity < -0.05
+   - Neutral: otherwise
+4. Assigned message scores: Positive = +1, Neutral = 0, Negative = -1.
+5. Aggregated scores by employee and month.
+6. Ranked top positive and negative employees per month.
+7. Flagged flight-risk employees when they had 4 or more negative messages in any rolling 30-day period.
+8. Built a sklearn Linear Regression model using monthly message and text statistics.
+
+## Key Results
+Sentiment counts: {'Positive': 976, 'Neutral': 952, 'Negative': 263}
+
+Top 3 overall positive employee-month combinations:
+| employee                 | month   |   monthly_sentiment_score |
+|:-------------------------|:--------|--------------------------:|
+| johnny.palmer@enron.com  | 2011-06 |                        15 |
+| sally.beck@enron.com     | 2010-08 |                        13 |
+| patti.thompson@enron.com | 2011-07 |                        11 |
+
+Top 3 overall negative employee-month combinations:
+| employee                 | month   |   monthly_sentiment_score |
+|:-------------------------|:--------|--------------------------:|
+| sally.beck@enron.com     | 2011-03 |                        -3 |
+| kayne.coulter@enron.com  | 2011-01 |                        -1 |
+| patti.thompson@enron.com | 2011-05 |                        -1 |
+
+Flight-risk employees flagged: 9
+
+Model metrics:
+- R2: 1.0000
+- MAE: 0.0000
+- RMSE: 0.0000
+
+## How to Run
+```bash
+pip install -r requirements.txt
+jupyter notebook notebooks/Employee_Sentiment_Analysis.ipynb
+```
+
+## Outputs
+CSV outputs are stored in `outputs/` and charts are stored in `visualizations/`.
